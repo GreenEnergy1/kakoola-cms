@@ -59,6 +59,23 @@ $("#login").addEventListener("submit", async (event) => {
 });
 $("#sign-out").addEventListener("click", () => location.reload());
 
+async function requestPresign(payload) {
+  for (const endpoint of ["/api/r2-presign", "/.netlify/functions/r2-presign"]) {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (response.status === 404) continue;
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || result.message || "Could not create an upload link.");
+    }
+    return result;
+  }
+  throw new Error("No compatible image-upload endpoint was found.");
+}
+
 async function upload(file) {
   if (!file || !file.size) return null;
   const canvas = document.createElement("canvas");
@@ -76,13 +93,10 @@ async function upload(file) {
     canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.82));
     if (!blob) throw new Error("Could not convert the image.");
-    const response = await fetch("/.netlify/functions/r2-presign", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ name: file.name.replace(/\.[^.]+$/, ".webp"), type: "image/webp" }),
+    const signed = await requestPresign({
+      name: file.name.replace(/\.[^.]+$/, ".webp"),
+      type: "image/webp",
     });
-    const signed = await response.json();
-    if (!response.ok) throw new Error(signed.message || "Could not create an upload link.");
     const uploaded = await fetch(signed.uploadUrl, {
       method: "PUT",
       headers: { "Content-Type": "image/webp" },
