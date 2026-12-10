@@ -3,15 +3,18 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 const url = process.env.SUPABASE_URL || "";
 const anonKey = process.env.SUPABASE_ANON_KEY || "";
 
-if (!url || !anonKey) {
-  throw new Error(
-    "Missing SUPABASE_URL or SUPABASE_ANON_KEY. Set both in your Netlify and Vercel environment variables before building.",
+if ((url && !anonKey) || (!url && anonKey)) {
+  console.warn(
+    "Only one Supabase setting was provided. Supabase will remain disabled until both SUPABASE_URL and SUPABASE_ANON_KEY are configured.",
   );
 }
 
-const parsedUrl = new URL(url);
-if (parsedUrl.protocol !== "https:") {
-  throw new Error("SUPABASE_URL must use HTTPS.");
+const supabaseEnabled = Boolean(url && anonKey);
+if (supabaseEnabled) {
+  const parsedUrl = new URL(url);
+  if (parsedUrl.protocol !== "https:") {
+    throw new Error("SUPABASE_URL must use HTTPS.");
+  }
 }
 
 const publicPaths = [
@@ -43,10 +46,14 @@ for (const path of publicPaths) {
 
 const config = [
   "/* Generated at build time. Do not commit this file. */",
-  "window.KAKOOLA_SUPABASE_URL = " + JSON.stringify(url.replace(/\/+$/, "")) + ";",
-  "window.KAKOOLA_SUPABASE_ANON_KEY = " + JSON.stringify(anonKey) + ";",
+  "window.KAKOOLA_SUPABASE_URL = " + JSON.stringify(supabaseEnabled ? url.replace(/\\/+$/, "") : "") + ";",
+  "window.KAKOOLA_SUPABASE_ANON_KEY = " + JSON.stringify(supabaseEnabled ? anonKey : "") + ";",
   "",
 ].join("\n");
 
 await writeFile("dist/js/config.js", config, "utf8");
-console.log("Built static site into dist/ and generated browser configuration.");
+console.log(
+  supabaseEnabled
+    ? "Built static site into dist/ with Supabase configuration."
+    : "Built static site into dist/ with Supabase disabled. No Supabase environment variables are required.",
+);
