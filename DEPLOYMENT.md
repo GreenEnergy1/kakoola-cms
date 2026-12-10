@@ -22,7 +22,7 @@ The Supabase URL and anon key are written into `js/config.js` during the build b
 
 - Base directory: repository root
 - Build command: `npm run build` (also defined in `netlify.toml`)
-- Publish directory: `.`
+- Publish directory: `dist`
 - Functions directory: `netlify/functions`
 - Edge Functions directory: `netlify/edge-functions`
 
@@ -33,11 +33,11 @@ The existing Netlify function and Edge Function remain the production implementa
 1. Import `GreenEnergy1/kakoola-cms` and use the repository root as the Root Directory.
 2. Framework Preset: **Other**.
 3. Build Command: `npm run build`.
-4. Output Directory: `.`.
+4. Output Directory: `dist`.
 5. Add all seven environment variables above to the **Preview** environment. Add them to Development too if using `vercel dev`.
 6. Deploy a preview. Do not promote it to production; Netlify remains the production host.
 
-`vercel.json` contains the route rewrites, cache headers, and static output configuration. The `api/` directory contains Vercel Node.js functions for:
+`vercel.json` contains the route rewrites, cache headers, and static output configuration. The build copies only public site files into `dist/`, keeping deployment source and server-only files out of the static output. The `api/` directory contains Vercel Node.js functions for:
 
 - `/api/r2-presign` — authenticated Cloudflare R2 upload signing.
 - `/api/og-post` — server-rendered Open Graph metadata for `/blog/:slug`.
