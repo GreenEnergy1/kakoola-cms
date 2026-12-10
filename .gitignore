@@ -7,6 +7,12 @@ node_modules/
 .env.*
 !.env.example
 
+# Generated deployment configuration
+js/config.js
+
+# Vercel local project metadata
+.vercel/
+
 # Logs
 *.log
 npm-debug.log*
