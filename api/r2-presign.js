@@ -101,7 +101,7 @@ export default async function handler(req, res) {
       { expiresIn: 300 },
     );
 
-    const publicBase = process.env.R2_PUBLIC_URL.replace(/\\/$/, "");
+    const publicBase = process.env.R2_PUBLIC_URL.replace(/\/+$/, "");
     return json(res, 200, {
       key,
       uploadUrl,
