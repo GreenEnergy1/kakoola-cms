@@ -1,0 +1,9 @@
+/admin  /admin/index.html  200
+/blog/:slug  /post.html  200
+/about  /about.html  200
+/academics  /academics.html  200
+/facilities  /facilities.html  200
+/admissions  /admissions.html  200
+/contact  /contact.html  200
+/privacy-policy  /privacy-policy.html  200
+/terms-of-service  /terms-of-service.html  200

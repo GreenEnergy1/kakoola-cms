@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kakoola CMS</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <link rel="stylesheet" href="/admin/media.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside>
+        <a class="logo" href="/">KHS CMS<small>Content workspace</small></a>
+        <button data-view="post">1. Post to Blog</button>
+        <button data-view="announcement">2. Post Announcement</button>
+        <button data-view="page">3. Edit Page</button>
+        <button data-view="images">4. Manage Images</button>
+        <a href="/?fresh=1" target="_blank" rel="noopener">View Live Site ↗</a>
+        <button id="sign-out" hidden>Sign out</button>
+      </aside>
+      <section class="work">
+        <header><p id="session">Sign in to manage Kakoola High School content.</p></header>
+        <form id="login">
+          <h1>Administrator sign in</h1>
+          <label>Email<input type="email" name="email" required /></label>
+          <label>Password<input type="password" name="password" required /></label>
+          <button>Sign in</button>
+        </form>
+        <form id="editor" hidden>
+          <h1 id="form-title">Post to Blog</h1>
+          <input type="hidden" name="kind" value="post" />
+          <label id="title-label">Title<input name="title" required /></label>
+          <label id="slug-label">Slug<input name="slug" placeholder="generated-from-title" /></label>
+          <label id="category-label">Category<select name="category"><option>ACADEMICS</option><option>EDUCATION</option><option>General Communication</option></select></label>
+          <label id="body-label">Content<textarea name="body" rows="10" required></textarea></label>
+          <label id="image-label">Cover image upload<input type="file" name="image" accept="image/*" /></label>
+          <label id="image-url-label">Or use a remote cover URL<input type="url" name="cover_url" placeholder="https://example.com/photo.jpg" /></label>
+          <label id="page-key-label" hidden>Content key<input name="key" placeholder="e.g. mission" /></label>
+          <label id="page-value-label" hidden>Content value<textarea name="value" rows="6"></textarea></label>
+          <label id="expiry-label" hidden>Expires on<input type="datetime-local" name="expires_at" /></label>
+          <button>Publish</button>
+        </form>
+        <section id="image-manager" hidden>
+          <h1>Manage Site Images</h1>
+          <p>Save one remote image URL per site slot. Use HTTPS URLs. Updating a slot changes that image wherever the slot is used.</p>
+          <form id="site-image-form">
+            <label>Image slot<input name="slot" list="image-slot-presets" required placeholder="home.hero" /></label>
+            <datalist id="image-slot-presets">
+              <option value="home.hero"></option>
+              <option value="home.welcome.1"></option>
+              <option value="home.welcome.2"></option>
+              <option value="facilities.science"></option>
+              <option value="facilities.computer"></option>
+              <option value="facilities.library"></option>
+              <option value="facilities.boarding"></option>
+              <option value="facilities.sports"></option>
+              <option value="facilities.activities"></option>
+              <option value="about.story"></option>
+              <option value="academics.learning"></option>
+              <option value="admissions.campus"></option>
+              <option value="contact.school"></option>
+              <option value="site.page_hero"></option>
+            </datalist>
+            <label>Remote image URL<input name="image_url" type="url" required placeholder="https://example.com/photo.jpg" /></label>
+            <label>Alternative text<input name="alt_text" required placeholder="Describe what the image shows" /></label>
+            <label>Caption<textarea name="caption" rows="2"></textarea></label>
+            <label>Display order<input name="sort_order" type="number" value="0" /></label>
+            <label class="check-label"><input name="active" type="checkbox" checked /> Show this image on the site</label>
+            <div class="image-form-actions"><button type="submit">Save image</button><button id="image-reset" type="button">Clear</button></div>
+          </form>
+          <h2>Current image slots</h2>
+          <div id="image-list" aria-live="polite"></div>
+        </section>
+        <p id="status" role="status"></p>
+      </section>
+    </main>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>

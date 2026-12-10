@@ -1,0 +1,21 @@
+kakoola-cms/
+├── _redirects
+├── netlify.toml
+├── package.json
+├── index.html
+├── post.html
+├── admin/
+│   ├── index.html
+│   ├── admin.css
+│   └── admin.js
+├── css/
+│   ├── tokens.css
+│   └── base.css
+├── js/
+│   ├── page-loader.js
+│   └── post-reader.js
+└── netlify/
+    ├── functions/
+    │   └── r2-presign.js
+    └── edge-functions/
+        └── og-post.js
