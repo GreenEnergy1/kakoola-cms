@@ -46,7 +46,7 @@ for (const path of publicPaths) {
 
 const config = [
   "/* Generated at build time. Do not commit this file. */",
-  "window.KAKOOLA_SUPABASE_URL = " + JSON.stringify(supabaseEnabled ? url.replace(/\\/+$/, "") : "") + ";",
+  "window.KAKOOLA_SUPABASE_URL = " + JSON.stringify(supabaseEnabled ? url.replace(/\/+$/, "") : "") + ";",
   "window.KAKOOLA_SUPABASE_ANON_KEY = " + JSON.stringify(supabaseEnabled ? anonKey : "") + ";",
   "",
 ].join("\n");
