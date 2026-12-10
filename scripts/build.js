@@ -16,8 +16,8 @@ if (parsedUrl.protocol !== "https:") {
 
 const config = [
   "/* Generated at build time. Do not commit this file. */",
-  \`window.KAKOOLA_SUPABASE_URL = \${JSON.stringify(url.replace(/\/+$/, ""))};\`,
-  \`window.KAKOOLA_SUPABASE_ANON_KEY = \${JSON.stringify(anonKey)};\`,
+  "window.KAKOOLA_SUPABASE_URL = " + JSON.stringify(url.replace(/\/+$/, "")) + ";",
+  "window.KAKOOLA_SUPABASE_ANON_KEY = " + JSON.stringify(anonKey) + ";",
   "",
 ].join("\n");
 
