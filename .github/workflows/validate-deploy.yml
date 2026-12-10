@@ -32,6 +32,6 @@ jobs:
         run: node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8'))"
       - name: Verify generated browser configuration
         run: |
-          test -s js/config.js
-          grep -q 'window.KAKOOLA_SUPABASE_URL' js/config.js
-          grep -q 'window.KAKOOLA_SUPABASE_ANON_KEY' js/config.js
+          test -s dist/js/config.js
+          grep -q 'window.KAKOOLA_SUPABASE_URL' dist/js/config.js
+          grep -q 'window.KAKOOLA_SUPABASE_ANON_KEY' dist/js/config.js
