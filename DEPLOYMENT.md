@@ -16,7 +16,7 @@ Set these on **both** providers:
 | `R2_BUCKET` | R2 bucket name |
 | `R2_PUBLIC_URL` | Public base URL for uploaded media |
 
-The Supabase URL and anon key are written into `js/config.js` during the build because they are public browser configuration. R2 credentials remain server-side and must never be added to browser code or committed files.
+The Supabase URL and anon key are written into `dist/js/config.js` during the build because they are public browser configuration. R2 credentials remain server-side and must never be added to browser code or committed files.
 
 ## Netlify — production
 
@@ -53,4 +53,4 @@ node --check api/r2-presign.js
 node --check api/og-post.js
 ```
 
-The build fails early if the Supabase browser configuration is missing. Generated `js/config.js` is ignored by Git and should not be committed.
+The build fails early if the Supabase browser configuration is missing. Generated `dist/` output is ignored by Git and should not be committed.
