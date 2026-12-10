@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 
 const url = process.env.SUPABASE_URL || "";
 const anonKey = process.env.SUPABASE_ANON_KEY || "";
@@ -14,6 +14,33 @@ if (parsedUrl.protocol !== "https:") {
   throw new Error("SUPABASE_URL must use HTTPS.");
 }
 
+const publicPaths = [
+  "index.html",
+  "about.html",
+  "academics.html",
+  "admissions-guidelines.html",
+  "admissions.html",
+  "blog.html",
+  "contact.html",
+  "facilities.html",
+  "post.html",
+  "privacy-policy.html",
+  "terms-of-service.html",
+  "404.html",
+  "_redirects",
+  "admin",
+  "assets",
+  "css",
+  "js",
+];
+
+await rm("dist", { recursive: true, force: true });
+await mkdir("dist", { recursive: true });
+
+for (const path of publicPaths) {
+  await cp(path, "dist/" + path, { recursive: true, force: true });
+}
+
 const config = [
   "/* Generated at build time. Do not commit this file. */",
   "window.KAKOOLA_SUPABASE_URL = " + JSON.stringify(url.replace(/\/+$/, "")) + ";",
@@ -21,6 +48,5 @@ const config = [
   "",
 ].join("\n");
 
-await mkdir("js", { recursive: true });
-await writeFile("js/config.js", config, "utf8");
-console.log("Generated js/config.js from deployment environment variables.");
+await writeFile("dist/js/config.js", config, "utf8");
+console.log("Built static site into dist/ and generated browser configuration.");
