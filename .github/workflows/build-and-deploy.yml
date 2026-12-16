@@ -38,6 +38,18 @@ jobs:
             roles.html \
             css/style.css \
             js/shared.js \
+            js/config.js \
+            js/api/client.js \
+            js/api/auth.js \
+            js/api/blog.js \
+            js/api/events.js \
+            js/api/gallery.js \
+            js/api/downloads.js \
+            js/api/applications.js \
+            js/api/staff.js \
+            js/api/administrators.js \
+            js/api/roles.js \
+            API-CONTRACT.md \
             partials/sidebar.html
           do
             if [ ! -s "$file" ]; then
