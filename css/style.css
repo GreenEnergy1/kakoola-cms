@@ -839,3 +839,18 @@ body { background: var(--paper); }
 .pdf-page h2 { letter-spacing: -0.025em; }
 .status { background: #edf5ef; color: #287345; }
 .status.pending { background: #fff4df; color: #8a5e10; }
+
+/* Keep the CMS typography in step with the public website. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
